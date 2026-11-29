@@ -256,7 +256,23 @@
   body:not(.aud-family) #nikahSec{display:none}
   body.ev-nikah #shalimaSec{display:none}
   /* ---- PRINT / PDF mode ---- */
+  /* ---- QR / export / slide-filter (image mode) ---- */
+  .qrbox{display:none;flex-direction:column;align-items:center;gap:9px;margin-top:16px;position:relative;z-index:3}
+  .qrbox .qr{width:138px;height:138px;background:#fff;padding:9px;border-radius:12px;border:1px solid rgba(216,184,114,.55);box-shadow:0 6px 18px rgba(99,26,52,.16)}
+  .qr-cap{font-family:'EB Garamond',serif;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--goldd)}
+  body.qrmode .btns{display:none !important}
+  body.qrmode .qrbox{display:flex}
+  .hide-slide{display:none !important}
+  #expbar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+    padding:10px 12px;background:rgba(26,10,14,.92);box-shadow:0 2px 14px rgba(0,0,0,.3)}
+  #expbar button{font-family:'EB Garamond',serif;font-size:12px;letter-spacing:.04em;cursor:pointer;
+    padding:8px 14px;border-radius:8px;border:1px solid #d8b872;background:#86204a;color:#fff}
+  #expbar button.allb{background:#d8b872;color:#3a0f18;border-color:#d8b872;font-weight:600}
+  #expbar button:disabled{opacity:.5;cursor:default}
+  #expbar .msg{color:#f3e2c7;font-size:12px;align-self:center;width:100%;text-align:center}
+  body.exporting #expbar{display:none}
   @media print{
+
     @page{ size:A4 portrait; margin:0; }
     html,body{ background:#f8f5ef !important; height:auto !important; overflow:visible !important; }
     #intro{ display:none !important; }
@@ -297,6 +313,9 @@
   .rsvp-c{flex:1;min-width:0;padding:0 28px}
   .rsvp-c+.rsvp-c{border-left:1px solid rgba(216,184,114,.3)}
   .rsvp-sub{font-family:'EB Garamond',serif;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:#d8b872;margin-bottom:14px}
+  .rsvp-mid{margin:2px 0 24px}
+  .rsvp-await-lead{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(18px,4.8vw,22px);color:#f6e7c9;letter-spacing:.02em}
+  .rsvp-await-sub{font-family:'Great Vibes',cursive;font-size:clamp(23px,6.4vw,30px);color:#f3dcb6;margin-top:7px}
   .rsvp-hostlist{display:flex;flex-direction:column;gap:7px}
   .rsvp-hostlist b{font-family:'Cormorant Garamond',serif;font-size:15px;color:#f6e7c9;font-weight:600;line-height:1.25;white-space:nowrap}
   .rsvp-phones{display:flex;flex-direction:column;gap:13px}
@@ -542,10 +561,14 @@
       <div class="sep"></div>
       <div class="t"><small>Hi-Tea</small><b>6:00 PM</b></div>
     </div>
-    <div class="ec-venue rv d5">House 24-C, Khayaban-e-Shahbaz, Phase 6<br>DHA · Karachi</div>
+    <div class="ec-venue rv d5">House No. 17, Main 26th Street, Phase 5<br>DHA · Karachi</div>
     <div class="btns rv d6">
-      <a class="btn" href="https://maps.google.com/?q=House+24-C+Khayaban-e-Shahbaz+Phase+6+DHA+Karachi" target="_blank" rel="noopener">View on Map</a>
-      <a class="btn cal" href="#" data-title="Nikkah — Ayesha &amp; Balaj" data-start="20270101T113000Z" data-end="20270101T140000Z" data-loc="Karachi" data-uid="nikkah-ayeshabalaj-20270101" data-file="Nikkah-Ayesha-Balaj" data-desc="Nikkah of Ayesha Khan & Balaj Alamtab" data-alarm="20261231T040000Z"><span class="dot"></span> Add to Calendar</a>
+      <a class="btn" href="https://maps.google.com/?q=House+17+Main+26th+Street+Phase+5+DHA+Karachi" target="_blank" rel="noopener">View on Map</a>
+      <a class="btn cal" href="#" data-title="Nikkah — Ayesha &amp; Balaj" data-start="20270101T113000Z" data-end="20270101T140000Z" data-loc="House No. 17, Main 26th Street, Phase 5, DHA, Karachi" data-uid="nikkah-ayeshabalaj-20270101" data-file="Nikkah-Ayesha-Balaj" data-desc="Nikkah of Ayesha Khan & Balaj Alamtab" data-alarm="20261231T040000Z"><span class="dot"></span> Add to Calendar</a>
+    </div>
+    <div class="qrbox rv d6">
+      <img class="qr" alt="Scan for Nikkah location" src="data:image/png;base64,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">
+      <div class="qr-cap">Scan for directions</div>
     </div>
     <div class="ec-await rv d7"><small>Awaiting your presence</small><b>Family &amp; Close Ones</b></div>
   </div>
@@ -572,6 +595,10 @@
       <a class="btn" href="https://maps.google.com/?q=Creek+Club+Tulip+Coral+DHA+Karachi" target="_blank" rel="noopener">View on Map</a>
       <a class="btn cal" href="#" data-title="Shalima — Ayesha &amp; Balaj" data-start="20270103T143000Z" data-end="20270103T190000Z" data-loc="Creek Club, Tulip &amp; Coral, DHA, Karachi" data-uid="shalima-ayeshabalaj-20270103" data-file="Shalima-Ayesha-Balaj" data-desc="Shalima of Ayesha Khan &amp; Balaj Alamtab" data-alarm="20270102T040000Z"><span class="dot"></span> Add to Calendar</a>
     </div>
+    <div class="qrbox rv d6">
+      <img class="qr" alt="Scan for Shalima location" src="data:image/png;base64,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">
+      <div class="qr-cap">Scan for directions</div>
+    </div>
     <div class="ec-await rv d7"><small>Awaiting your presence</small><b>All Family Members</b></div>
     <div id="cd" class="rv d7">— counting the days —</div>
   </div>
@@ -584,21 +611,15 @@
       <span class="rh-line"></span><span class="rh-word">RSVP</span><span class="rh-line r"></span>
     </div>
     <div class="rsvp-tag rv d1">Kindly confirm your presence</div>
-    <div class="rsvp-cols rv d2">
-      <div class="rsvp-c">
-        <div class="rsvp-sub">Your Hosts</div>
-        <div class="rsvp-hostlist">
-          <b>Mubashir &amp; Adil Shaikh</b><b>Farhan Sabri</b><b>Salman Sabri</b><b>Waseem Saeed</b><b>Gauhar Jameel</b><b>Hareem &amp; Maham</b><b>All Cousins</b>
-        </div>
-      </div>
-      <div class="rsvp-c">
-        <div class="rsvp-sub">Contact &middot; WhatsApp</div>
-        <div class="rsvp-phones">
-          <a href="https://wa.me/923334361775?text=I%20would%20like%20to%20confirm%20my%20attendance%20for%20Ayesha%20%26%20Balaj%27s%20wedding" target="_blank" rel="noopener"><span>Farhan Sabri</span><b>+92 333 4361775</b></a>
+    <div class="rsvp-mid rv d2">
+      <div class="rsvp-await-lead">Awaiting your presence</div>
+      <div class="rsvp-await-sub">All Family Members</div>
+    </div>
+    <div class="rsvp-sub rv d3">Contact &middot; WhatsApp</div>
+    <div class="rsvp-phones rv d3" style="align-items:center">
+      <a href="https://wa.me/923334361775?text=I%20would%20like%20to%20confirm%20my%20attendance%20for%20Ayesha%20%26%20Balaj%27s%20wedding" target="_blank" rel="noopener"><span>Farhan Sabri</span><b>+92 333 4361775</b></a>
           <a href="https://wa.me/923219293260?text=I%20would%20like%20to%20confirm%20my%20attendance%20for%20Ayesha%20%26%20Balaj%27s%20wedding" target="_blank" rel="noopener"><span>Salman Sabri</span><b>+92 321 9293260</b></a>
           <a href="https://wa.me/923222538134?text=I%20would%20like%20to%20confirm%20my%20attendance%20for%20Ayesha%20%26%20Balaj%27s%20wedding" target="_blank" rel="noopener"><span>Ishrat Rehan</span><b>+92 322 2538134</b></a>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -705,6 +726,74 @@
       }catch(err){ window.location.href=dataUrl; }
     });
   });
+  /* ---------- QR / IMAGE EXPORT / SLIDE FILTER ---------- */
+  (function(){
+    var P=new URLSearchParams(location.search);
+    var qr = P.get('qr')==='1'||P.get('qr')==='true';
+    var exp = P.get('export')==='1'||P.get('export')==='true';
+    if(qr||exp) document.body.classList.add('qrmode');
+    /* slide filter: ?only=cover,nikah,shalima,rsvp (message/dear also accepted) */
+    var only=P.get('only');
+    var MAP={cover:'cover',message:'welcome',dear:'welcome',welcome:'welcome',nikah:'nikahSec',nikkah:'nikahSec',shalima:'shalimaSec',shalimi:'shalimaSec',rsvp:'footer',footer:'footer'};
+    var ALL=['cover','welcome','nikahSec','shalimaSec','footer'];
+    if(only){
+      var keep=only.split(',').map(function(x){return (MAP[x.trim().toLowerCase()]||'');});
+      ALL.forEach(function(id){ if(keep.indexOf(id)<0){ var el=document.getElementById(id); if(el) el.classList.add('hide-slide'); } });
+    }
+    if(!exp) return;
+    /* EXPORT MODE: reveal all, add a toolbar, download each visible card as PNG */
+    var intro=document.getElementById('intro'); if(intro) intro.remove();
+    document.body.classList.remove('locked');
+    [].forEach.call(document.querySelectorAll('section,.rv,.reveal'),function(e){e.classList.add('in');});
+    var NAMES={cover:'1-Cover',welcome:'2-Message',nikahSec:'3-Nikkah',shalimaSec:'4-Shalima',footer:'5-RSVP'};
+    var vis=ALL.filter(function(id){var el=document.getElementById(id);return el && !el.classList.contains('hide-slide');});
+    var bar=document.createElement('div'); bar.id='expbar';
+    var msg=document.createElement('div'); msg.className='msg'; msg.textContent='Loading image tool…'; bar.appendChild(msg);
+    document.body.appendChild(bar);
+    function capture(id){
+      var el=document.getElementById(id);
+      return html2canvas(el,{scale:2,backgroundColor:null,useCORS:true,logging:false}).then(function(c){
+        return new Promise(function(res){ c.toBlob(function(b){ res(b); },'image/png'); });
+      });
+    }
+    function save(blob,name){
+      var url=URL.createObjectURL(blob); var a=document.createElement('a');
+      a.href=url; a.download='Ayesha-Balaj-'+name+'.png'; document.body.appendChild(a); a.click();
+      setTimeout(function(){a.remove();URL.revokeObjectURL(url);},3000);
+    }
+    function one(id,btn){
+      var old=btn?btn.textContent:''; if(btn){btn.disabled=true;btn.textContent='…';}
+      document.body.classList.add('exporting');
+      return capture(id).then(function(b){ save(b,NAMES[id]); })
+        .catch(function(e){ alert('Could not save this card: '+e.message); })
+        .then(function(){ document.body.classList.remove('exporting'); if(btn){btn.disabled=false;btn.textContent=old;} });
+    }
+    function buildBar(){
+      bar.innerHTML='';
+      vis.forEach(function(id){
+        var b=document.createElement('button'); b.textContent='⬇ '+NAMES[id].replace(/^\d+-/,'');
+        b.onclick=function(){ one(id,b); }; bar.appendChild(b);
+      });
+      if(vis.length>1){
+        var all=document.createElement('button'); all.className='allb'; all.textContent='⬇ Save all';
+        all.onclick=function(){
+          all.disabled=true; var o=all.textContent; all.textContent='Saving…';
+          var i=0; (function nxt(){ if(i>=vis.length){all.disabled=false;all.textContent=o;return;}
+            var id=vis[i++]; document.body.classList.add('exporting');
+            capture(id).then(function(b){save(b,NAMES[id]);}).catch(function(){})
+              .then(function(){document.body.classList.remove('exporting'); setTimeout(nxt,700);});
+          })();
+        };
+        bar.appendChild(all);
+      }
+    }
+    var sc=document.createElement('script');
+    sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+    sc.onload=function(){ (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){ setTimeout(buildBar,400); }); };
+    sc.onerror=function(){ msg.textContent='Could not load the image tool — check your internet and reload.'; };
+    document.head.appendChild(sc);
+  })();
+
   /* ---------- PRINT / PDF mode (?print=1) ---------- */
   (function(){
     var pp=new URLSearchParams(location.search).get('print');
