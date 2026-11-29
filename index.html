@@ -6,7 +6,7 @@
 <title>Ayesha &amp; Balaj — Wedding Invitation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:wght@400;500;600&family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --iv:#f9f6f1;--iv2:#f2ede4;--ink:#4a3f34;
@@ -118,6 +118,12 @@
   .dear{font-family:'Great Vibes',cursive;font-size:clamp(26px,7.5vw,32px);color:#f3dcb6;margin-bottom:12px}
   .dgtxt{font-family:'Cormorant Garamond',serif;font-size:clamp(14px,4vw,16.5px);line-height:1.65;color:#f6e2d4}
   .dg-sign{font-family:'Great Vibes',cursive;font-size:clamp(24px,6.5vw,30px);color:#f3dcb6;margin-top:14px;align-self:flex-end}
+  /* ---- Urdu slide 2 ---- */
+  .dg-urdu{direction:rtl;text-align:center}
+  .dg-urdu .dg-head{font-family:'Noto Nastaliq Urdu',serif;font-size:clamp(13px,3.6vw,15.5px);letter-spacing:0;text-transform:none;line-height:2.1;color:#e4c477;margin-bottom:16px}
+  .dg-urdu .dear{font-family:'Noto Nastaliq Urdu',serif;font-size:clamp(18px,5vw,23px);line-height:2.4;color:#f3dcb6;margin-bottom:14px}
+  .dg-urdu .dgtxt{font-family:'Noto Nastaliq Urdu',serif;font-size:clamp(13.5px,3.7vw,16px);line-height:2.55;color:#f6e2d4}
+  .dg-urdu .dg-sign{font-family:'Noto Nastaliq Urdu',serif;font-size:clamp(18px,5vw,23px);color:#f3dcb6;align-self:flex-end;margin-top:18px}
   .dgfl{position:absolute;z-index:4;pointer-events:none;width:150px;height:auto;opacity:.82;
     filter:drop-shadow(0 1px 1px rgba(60,15,24,.35)) drop-shadow(0 -0.5px 0 rgba(255,240,220,.22))}
   .dgfl.tr{top:8px;right:6px}
@@ -639,9 +645,9 @@
   /* ---------- PERSONALIZATION (read from link) ---------- */
   function b64decodeUnicode(str){try{return decodeURIComponent(Array.prototype.map.call(atob(str),function(c){return '%'+('00'+c.charCodeAt(0).toString(16)).slice(-2);}).join(''));}catch(e){return '';}}
   function getConfig(){
-    var p=new URLSearchParams(location.search), cfg={to:'',ev:'both',n:'',nN:'',nS:'',rel:'',note:''};
+    var p=new URLSearchParams(location.search), cfg={to:'',ev:'both',n:'',nN:'',nS:'',rel:'',note:'',mu:''};
     var g=p.get('g');
-    if(g){ try{var o=JSON.parse(b64decodeUnicode(g)); if(o&&typeof o==='object'){cfg.to=o.to||'';cfg.ev=o.ev||'both';cfg.n=o.n||'';cfg.nN=o.nN||'';cfg.nS=o.nS||'';cfg.rel=o.rel||'';cfg.note=o.note||'';}}catch(e){} }
+    if(g){ try{var o=JSON.parse(b64decodeUnicode(g)); if(o&&typeof o==='object'){cfg.to=o.to||'';cfg.ev=o.ev||'both';cfg.n=o.n||'';cfg.nN=o.nN||'';cfg.nS=o.nS||'';cfg.rel=o.rel||'';cfg.note=o.note||'';cfg.mu=o.mu||'';}}catch(e){} }
     if(p.get('to')!==null) cfg.to=p.get('to');
     if(p.get('ev')!==null) cfg.ev=p.get('ev');
     if(p.get('n')!==null)  cfg.n=p.get('n');
@@ -649,6 +655,7 @@
     if(p.get('nS')!==null) cfg.nS=p.get('nS');
     if(p.get('rel')!==null) cfg.rel=p.get('rel');
     if(p.get('note')!==null) cfg.note=p.get('note');
+    if(p.get('mu')!==null) cfg.mu=p.get('mu');
     return cfg;
   }
   /* relation-based note for the Dear Guests slide */
@@ -668,13 +675,24 @@
     else { document.body.classList.add('aud-family'); } /* both */
   })();
   /* guest name on the Dear Guests slide */
-  if(CFG.to){ var dh=document.querySelector('.dear'); if(dh) dh.textContent='Dear '+CFG.to; }
-  /* note on the Dear Guests slide: custom note overrides relation preset */
+  /* slide 2 (message): English by default, or full Urdu when CFG.mu is set */
   (function(){
-    var nt=document.querySelector('.dgtxt'); if(!nt) return;
-    if(CFG.note){ nt.textContent=CFG.note; return; }
-    var rel=String(CFG.rel||'guests').toLowerCase();
-    if(NOTES[rel]) nt.textContent=NOTES[rel];
+    var cont=document.querySelector('.dgcontent');
+    var dh=document.querySelector('.dear'), hd=document.querySelector('.dg-head'),
+        nt=document.querySelector('.dgtxt'), sg=document.querySelector('.dg-sign');
+    if(CFG.mu && CFG.mu.trim()){
+      if(cont) cont.classList.add('dg-urdu');
+      if(hd) hd.textContent='دلہن کی طرف سے پیغام';
+      if(dh) dh.textContent = CFG.to ? ('عزیز '+CFG.to) : 'محترم مہمان';
+      if(nt) nt.textContent = CFG.mu;
+      if(sg) sg.textContent='عائشہ';
+      return;
+    }
+    if(CFG.to && dh) dh.textContent='Dear '+CFG.to;
+    if(nt){
+      if(CFG.note){ nt.textContent=CFG.note; }
+      else { var rel=String(CFG.rel||'guests').toLowerCase(); if(NOTES[rel]) nt.textContent=NOTES[rel]; }
+    }
   })();
   /* count / badge label per event: number -> "Reserved for N Guests"; text -> shown as-is.
      nN = Nikkah count, nS = Shalima count; n = fallback applied to both. */
